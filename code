@@ -1,0 +1,137 @@
+import json
+try:
+    with open("contacts.json","r") as file:
+        contacts=json.load(file)
+except (FileNotFoundError,json.JSONDecodeError):
+   contacts={
+       "9876543210":{
+           "name":"rahul",
+           "email":"rahul98@gmail.com"
+        },
+        "9878675678":{
+            "name":"samridhi",
+            "email":"samridhi20@gmail.com"
+        }
+       }
+while True:
+    print("==========CONTACT BOOK==========")
+    print("1.ADD CONTACT")
+    print("2.VIEW ALL CONTACTS")
+    print("3.SEARCH CONTACT")
+    print("4.UPDATE CONTACT")
+    print("5.DELETE CONTACT")
+    print("6.EXIT")
+    try:
+        c=int(input("ENTER YOUR CHOUCE FROM 1 TO 6"))
+    except ValueError:
+        print("PLEASE ENTER VALID NUMBER FROM 1 TO 6")
+        continue
+    if c==1:
+        phone=input("ENTER THE CONTACT NUMBER")
+        if phone in contacts:
+            print("THIS CONTACT ALREADY EXIST IN FILE")
+        else:
+            name=input("ENTER NAME")
+            email=input("ENTER EMAIL ID")
+            contacts[phone]={
+                "name":name,
+                "email":email
+            }
+            with open("contacts.json","w")as file:
+                json.dump(contacts,file,indent=4)
+                print("CONTACT ADDED SUCCESSFULLY")
+
+    if c==2:
+         if contacts:
+             print("\n CONTACT LIST")
+             for phone,details in contacts.items():
+                 print("phone",phone)
+                 print("name",details["name"])
+                 print("email",details['email'])
+
+         else:
+            print("NO CONTACT FOUND")
+    if c==3:
+        phone=input("ENTER THE CONTACT NUMBER")
+        if phone in contacts:
+            print("phone",phone)
+            print("name",contacts[phone]["name"])
+            print("email",contacts[phone]["email"])
+        else:
+            print("CONTACT NOT FOUND")
+    if c==4:
+        phone=input("ENTER THE CONTACT NUMBER")
+        if phone in contacts:
+            name=input("ENTER NAME")
+            email=input("ENTER EMAIL ID")
+            contacts[phone]["name"]=name
+            contacts[phone]["email"]=email
+            with open("contacts.json","w")as file:
+                json.dump(contacts,file,indent=4)
+                print("CONTACT UPDATED SUCCESSFULLY")
+        else:
+             print("CONTACT NOT FOUND")
+    if c==5:
+        phone=input("ENTER THE CONTACT NUMBER")
+        if phone in contacts:
+            del contacts[phone]
+            with open("contacts.json","w")as file:
+                json.dump(contacts,file,indent=4)
+                print("CONTACT DELETED SUCCESSFULLY")
+        else:
+            print("CONTACT NOT FOUND")
+    if c==6:
+        print("THANKS FOR VISITING")
+        break
+             
+         
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+             
+             
+         
+             
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+
+
+
+
+
+
