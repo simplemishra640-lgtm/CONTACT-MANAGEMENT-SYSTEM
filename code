@@ -15,7 +15,7 @@ except (FileNotFoundError,json.JSONDecodeError):
        }
 while True:
     print("==========CONTACT BOOK==========")
-    print("1.ADD CONTACT")
+    print("1.ADD CONTACT ")
     print("2.VIEW ALL CONTACTS")
     print("3.SEARCH CONTACT")
     print("4.UPDATE CONTACT")
