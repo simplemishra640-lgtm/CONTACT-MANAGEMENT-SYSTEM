@@ -81,7 +81,7 @@ while True:
         else:
             print("CONTACT NOT FOUND")
     if c==6:
-        print("THANKS FOR VISITING")
+        print("THANKS FOR VISITING US")
         break
              
          
